@@ -43,9 +43,10 @@ section p{max-width:36ch}
 .pieces p{justify-self:end;max-width:34ch}
 .station{min-height:170svh}
 .station .texte{position:sticky;top:0;height:100svh;align-content:end}
-.station h2{font-size:clamp(3.25rem,6.4vw,6.5rem)}
+/* « L'échappement » mesure 5,33 fois sa taille de police : 18.5cqi le garde dans le cartel. */
+.station h2{font-size:min(6.4vw,6.5rem,18.5cqi)}
 /* Le texte est posé sur un cartel de la couleur du fond : il reste lisible devant les pièces. */
-.cartel{background:var(--fond);padding:var(--bord);width:min(40vw,35rem);display:grid;gap:1rem}
+.cartel{container-type:inline-size;background:var(--fond);padding:var(--bord);width:min(40vw,35rem);display:grid;gap:1rem}
 .droite-cartel .texte{justify-content:end}
 .fin .texte{left:var(--bord);bottom:var(--bord);width:min(40vw,36rem);pointer-events:none}
 .fin h2{line-height:.98}
@@ -58,7 +59,8 @@ section p{max-width:36ch}
   .pieces .texte{align-content:end;padding-bottom:1.5rem}
   .pieces p{justify-self:start}
   .cartel{width:100vw;padding-bottom:1.5rem}
-  .station h2,.fin h2{font-size:3.5rem}
+  .station h2{font-size:min(3.5rem,18.5cqi)}
+  .fin h2{font-size:3.5rem}
 }
 </style>
 </head>
