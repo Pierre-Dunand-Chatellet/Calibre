@@ -52,6 +52,8 @@ export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposit
     renderer.setSize(L, H, false);
     camera.aspect = L / H;
     actifs = L / H < .9 ? plansTel : plans;
+    // les plans larges sont composés en 16:10 ; sur un écran plus carré, on recule pour garder la même largeur
+    camera.fov = actifs === plans && L / H < 1.6 ? Math.atan(Math.tan(fov * Math.PI / 360) * 1.6 / (L / H)) * 360 / Math.PI : fov;
   };
   addEventListener('resize', dimensionner); dimensionner();
 
