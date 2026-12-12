@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Calibre, proposition C : dedans</title>
+<link rel="preload" href="../assets/polices/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23e8ab45' stroke-width='5'/%3E%3Cpath d='M16 16V8M16 16l5 4' stroke='%23e8ab45' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/commun.css">
+<style>
+@font-face{font-family:Fraunces;src:url(../assets/polices/fraunces-latin-opsz-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(../assets/polices/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--fond:oklch(.15 .025 205);--encre:oklch(.93 .025 85);--accent:oklch(.8 .13 78);--accent-encre:oklch(.15 .025 205);--bouton:oklch(.93 .025 85);--bouton-encre:oklch(.15 .025 205);--focus:oklch(.8 .13 78);--texte:Figtree,"Segoe UI",Arial,sans-serif;--titre:Fraunces,Georgia,serif}
+h1,h2{font-family:var(--titre);font-weight:400;font-optical-sizing:auto;line-height:.92;letter-spacing:-.035em}
+h1{font-size:clamp(5.5rem,23vw,25rem);line-height:.78}
+h2{font-size:clamp(3rem,7vw,7.5rem)}
+section p{max-width:36ch;font-size:1.125rem}
+.texte{position:sticky;top:0;height:100svh;z-index:3;display:grid;align-content:end;gap:1.5rem;padding:clamp(1rem,2.4vw,2.25rem)}
+.ouverture{min-height:150svh}
+.ouverture h1{padding:clamp(2rem,9svh,6rem) clamp(1rem,2.4vw,2.25rem) 0}
+.ouverture p{position:absolute;left:0;bottom:0;box-sizing:content-box;padding:clamp(1rem,2.4vw,2.25rem)}
+.station{min-height:170svh}
+.station .texte{padding:0}
+.cartel{background:var(--fond);padding:clamp(1.25rem,2.4vw,2.25rem);width:min(40vw,34rem);display:grid;gap:1rem}
+.station h2{font-size:clamp(3rem,5.6vw,5.75rem)}
+.droite .texte{justify-content:end}
+.fin .texte{pointer-events:none}
+@media(max-aspect-ratio:9/10){
+  .ouverture h1{font-size:30vw;padding-top:5.5rem}
+  .ouverture p{background:var(--fond);right:0;max-width:none;padding:1rem}
+  .cartel{width:100vw}
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="commandes"><button class="commande" type="button" data-animations>Arrêter les animations</button></div>
+<main>
+  <section class="ouverture" data-plan>
+    <div class="fond"><h1>Calibre</h1></div>
+    <div class="avant">
+      <p>Une visite à l'intérieur d'une montre qui marche. Il est <span data-heure>00:00:00</span>, et c'est ce mécanisme qui le dit.</p>
+    </div>
+  </section>
+  <section class="station droite" data-plan>
+    <div class="texte"><div class="cartel">
+      <h2>Le barillet</h2>
+      <p>Un ressort enroulé dans ce tambour pousse tout le reste. Il fait un tour en huit heures.</p>
+    </div></div>
+  </section>
+  <section class="station" data-plan>
+    <div class="texte"><div class="cartel">
+      <h2>L'échappement</h2>
+      <p>Sans lui, le ressort se viderait d'un coup. L'ancre bloque la roue, puis la laisse avancer d'une demi-dent, huit fois par seconde. Ici, vingt-cinq fois plus lentement.</p>
+    </div></div>
+  </section>
+  <section class="station droite" data-plan>
+    <div class="texte"><div class="cartel">
+      <h2>Le balancier</h2>
+      <p>Il va et vient au rythme du spiral, ce ressort fin comme un cheveu. C'est lui qui décide de la durée d'une seconde.</p>
+    </div></div>
+  </section>
+  <section class="fin" data-plan>
+    <button data-tourner type="button"><span class="cache">Faire tourner la montre avec les flèches du clavier</span></button>
+    <div class="texte">
+      <h2 data-heure>00:00:00</h2>
+      <p>Faites-la tourner à la souris, au doigt ou avec les flèches du clavier.</p>
+    </div>
+  </section>
+</main>
+<noscript>Cette page dessine une montre en 3D et a besoin de JavaScript.</noscript>
+<script type="module">
+import { mettreEnScene } from '../assets/scene.js';
+mettreEnScene({
+  canvas: document.getElementById('scene'),
+  fond: 0x04090a, exposition: 1.05, fov: 34,
+  theme: { acier: 0xc9d2d6, boite: 0x9aa4a8, pont: 0x8d979b, platine: 0x5c686c, laiton: 0xe8ab45, vis: 0x2b62d6, aiguilles: 0xf2d9a4, index: 0xf2d9a4, trotteuse: 0xe03a2a, cadran: '#16343a', encre: '#e8dcc0', cadranMetal: .9, cadranRugosite: .38, rubis: 0xd0102f },
+  panneaux: [
+    { pos: [-30, 40, 10], taille: [34, 14], force: 9, couleur: 0xffd9a0 }, { pos: [48, 10, 4], taille: [5, 60], force: 9, couleur: 0xbfe4ff },
+    { pos: [-48, -14, 8], taille: [8, 40], force: 4, couleur: 0xffb45e }, { pos: [10, -46, 14], taille: [40, 5], force: 3, couleur: 0x9fd0e0 }, { pos: [-12, 14, 52], taille: [44, 60], force: 2, couleur: 0xffe6c4 }, { pos: [34, 42, 22], taille: [34, 16], force: 6, couleur: 0xffd9a0 }, { pos: [24, -14, 46], taille: [10, 40], force: .9, couleur: 0xbfe4ff },
+  ],
+  lumieres: [{ pos: [-50, 60, 46], force: 2.6, couleur: 0xffdcae, ombre: true }, { pos: [60, 10, 14], force: 1.1, couleur: 0x9fd6ff }],
+  plans: [
+    { cam: [15, -25, 23], cible: [2, 1, 3], e: .72, ouvert: 1, x: .2, y: .13 },
+    { cam: [-27, -14, 24], cible: [-4, 5, 0], e: 0, ouvert: 1, x: -.14, y: -.02 },
+    { cam: [12.5, -17, 13], cible: [3.4, -4.6, .8], e: 0, ouvert: 1, x: .12, y: -.02, vitesse: .04 },
+    { cam: [-7, -27, 20], cible: [0, -7.6, 3], e: 0, ouvert: 1, x: -.14, y: -.02, vitesse: .04 },
+    { cam: [0, 0, 78], cible: [0, 0, 0], e: 0, x: .16 },
+  ],
+  plansTel: [
+    { cam: [20, -36, 36], cible: [1, 0, 3], e: .72, ouvert: 1, y: .13 },
+    { cam: [-34, -18, 34], cible: [-4, 5, 0], e: 0, ouvert: 1, y: -.14 },
+    { cam: [15, -22, 18], cible: [3.4, -4.6, .8], e: 0, ouvert: 1, y: -.2, vitesse: .04 },
+    { cam: [-9, -34, 27], cible: [0, -7.6, 3], e: 0, ouvert: 1, y: -.17, vitesse: .04 },
+    { cam: [0, 0, 145], cible: [0, 0, 0], e: 0, y: -.12 },
+  ],
+});
+</script>
+</body>
+</html>
