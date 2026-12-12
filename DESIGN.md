@@ -14,14 +14,14 @@ Une montre en 3D, entièrement dessinée par le code (aucun modèle importé), �
 
 ## La page (index.html)
 
-Choix de Pierre le 12/12/2026 : l'ouverture de la version A, le détail des pièces de la version C, le fond turquoise.
+Choix de Pierre le 12/12/2026 : l'ouverture de la version A, le détail des pièces de la version C, le fond rose pâle.
 
 1. Ouverture : la montre fait le I de CALIBRE, ses pièces arrivent en 1,7 s.
 2. 36 pièces : la montre éclatée.
 3. Le barillet, l'échappement (ralenti 25 fois), le balancier : gros plans, texte sur un cartel de la couleur du fond.
 4. Remontée, à l'heure : on la fait tourner à la souris, au doigt ou aux flèches.
 
-- Couleurs : turquoise `oklch(.74 .12 190)`, encre `oklch(.21 .045 210)` (contraste 7,9), bracelet rouge, spiral et vis bleus.
+- Couleurs : rose pâle `oklch(.88 .055 10)`, encre prune `oklch(.24 .06 10)` (contraste 11,4), bracelet rouge, spiral et vis bleus.
 - Polices : Big Shoulders (titres), Archivo (texte).
 - Lampe à droite et en face : placée à gauche, elle brûlait la platine en blanc sur « L'échappement ».
 - Appareil lent : le nombre de pixels dessinés baisse tout seul.
@@ -29,7 +29,7 @@ Choix de Pierre le 12/12/2026 : l'ouverture de la version A, le détail des piè
 
 ## Historique (12/12/2026)
 
-Trois propositions : A (vitrine), B (l'éclaté), C (dedans), puis six versions à comparer avec une page de choix (commit 5ed02d0). Ensuite le mélange A + C en turquoise, sans le son ni le bouton d'arrêt des animations (demande de Pierre).
+Trois propositions : A (vitrine), B (l'éclaté), C (dedans), puis six versions à comparer avec une page de choix (commit 5ed02d0). Ensuite le mélange A + C, en turquoise (commit 2b5c098) puis en rose pâle après comparaison, sans le son ni le bouton d'arrêt des animations (demande de Pierre).
 
 ## À tenir
 

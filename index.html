@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calibre : une montre mécanique en 3D à démonter</title>
 <meta name="description" content="Une montre mécanique en 3D, dessinée par le code et à l'heure. Le défilement la démonte en 36 pièces, puis montre le barillet, l'échappement et le balancier.">
-<meta name="theme-color" content="#2cc1bc">
+<meta name="theme-color" content="#f9c9cf">
 <link rel="canonical" href="https://dunandchatellet.fr/calibre/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Calibre : une montre mécanique en 3D à démonter">
@@ -15,17 +15,17 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Le mot CALIBRE sur fond turquoise, dont le I est une montre au bracelet rouge.">
+<meta property="og:image:alt" content="Le mot CALIBRE sur fond rose pâle, dont le I est une montre au bracelet rouge.">
 <meta property="og:site_name" content="Pierre Dunand-Chatellet">
 <meta property="og:locale" content="fr_FR">
 <link rel="preload" href="assets/polices/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%232cc1bc' stroke='%23062a30' stroke-width='5'/%3E%3Cpath d='M16 16V8M16 16l5 4' stroke='%23062a30' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f9c9cf' stroke='%23350f18' stroke-width='5'/%3E%3Cpath d='M16 16V8M16 16l5 4' stroke='%23350f18' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/commun.css?v=2">
 <style>
 @font-face{font-family:"Big Shoulders";src:url(assets/polices/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:Archivo;src:url(assets/polices/archivo-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Archivo;src:url(assets/polices/archivo-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--demi:min(19.4vw,31svh);--bord:clamp(1rem,2.4vw,2.25rem);--fond:oklch(.74 .12 190);--encre:oklch(.21 .045 210);--nom:var(--encre);--accent:var(--encre);--accent-encre:var(--fond);--bouton:var(--encre);--bouton-encre:oklch(.95 .03 190);--focus:var(--encre);--texte:Archivo,"Helvetica Neue",Arial,sans-serif;--titre:"Big Shoulders",Impact,"Arial Narrow",sans-serif}
+:root{--demi:min(19.4vw,31svh);--bord:clamp(1rem,2.4vw,2.25rem);--fond:oklch(.88 .055 10);--encre:oklch(.24 .06 10);--nom:var(--encre);--accent:var(--encre);--accent-encre:var(--fond);--bouton:var(--encre);--bouton-encre:oklch(.95 .03 10);--focus:var(--encre);--texte:Archivo,"Helvetica Neue",Arial,sans-serif;--titre:"Big Shoulders",Impact,"Arial Narrow",sans-serif}
 h1,h2{font-family:var(--titre);font-weight:800;text-transform:uppercase;line-height:.84;letter-spacing:-.015em}
 /* Le I de CALIBRE, c'est la montre : les deux moitiés du mot s'arrêtent à son bord. */
 h1{position:absolute;inset:0;color:var(--nom);font-size:min((50vw - var(--demi)) * .77,80svh)}
@@ -112,11 +112,11 @@ import { mettreEnScene } from './assets/scene.js?v=2';
 try { mettreEnScene({
   canvas: document.getElementById('scene'),
   arrivee: 1700,
-  fond: 0x3d5a5e, exposition: .98, fov: 30,
-  theme: { bracelet: 0xc4122c, cadran: '#f3f1ea', encre: '#0d2a30', cadranMetal: .85, cadranRugosite: .38, laiton: 0xf0b245, vis: 0x6a97ff, aiguilles: 0x2f5fef, pont: 0xdcdcd6, platine: 0x8b9294, boite: 0xd9dad8, rubis: 0xc4122c, trotteuse: 0xc4122c },
+  fond: 0x6a5458, exposition: .98, fov: 30,
+  theme: { bracelet: 0xc4122c, cadran: '#f3f1ea', encre: '#350f18', cadranMetal: .85, cadranRugosite: .38, laiton: 0xf0b245, vis: 0x6a97ff, aiguilles: 0x2f5fef, pont: 0xdcdcd6, platine: 0x8b9294, boite: 0xd9dad8, rubis: 0xc4122c, trotteuse: 0xc4122c },
   panneaux: [
     { pos: [-10, 14, 52], taille: [52, 70], force: 2.3, couleur: 0xfff6e8 }, { pos: [30, -10, 46], taille: [12, 60], force: 1.6 }, { pos: [0, 42, 18], taille: [60, 22], force: 6 },
-    { pos: [-44, 6, 14], taille: [14, 50], force: 5, couleur: 0xffecd2 }, { pos: [46, -6, 18], taille: [8, 50], force: 6 }, { pos: [18, -44, 22], taille: [50, 8], force: 2, couleur: 0x8fe6e2 },
+    { pos: [-44, 6, 14], taille: [14, 50], force: 5, couleur: 0xffecd2 }, { pos: [46, -6, 18], taille: [8, 50], force: 6 }, { pos: [18, -44, 22], taille: [50, 8], force: 2, couleur: 0xffc4cc },
   ],
   lumieres: [{ pos: [34, 30, 90], force: 1.6, couleur: 0xfff3e0, ombre: true }],
   sol: { z: -4.2, opacite: .24 },
