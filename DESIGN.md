@@ -12,11 +12,19 @@ Une montre en 3D, entièrement dessinée par le code (aucun modèle importé), �
 - Vérifié par calcul sur une heure simulée : centre 1 tour, secondes 60, échappement 720, barillet 1/8, heures 1/12.
 - 8 battements par seconde (28 800 par heure).
 
-## Trois propositions (12/12/2026), choix à faire
+## La page (index.html)
 
-- A, la vitrine : fond clair, la montre et son bracelet rouge forment le I de CALIBRE. Le défilement démonte.
-- B, l'éclaté : fond orange, montre noire et or déjà en pièces, le titre passe entre elles. Le défilement remonte.
-- C, dedans : nuit, caméra au milieu des rouages, visite pièce par pièce, puis on sort de la montre.
+La montre est en pièces à l'ouverture, le titre passe entre elles, et le défilement la remonte : arrivée des pièces (1,7 s), « Chaque dent compte », « Tic tac » (ralenti 25 fois), puis la montre montée, à l'heure, qu'on fait tourner.
+
+- Couleurs : bleu cobalt `oklch(.47 .2 258)`, crème, montre noire et or. Le bleu est l'opposé du doré : les rouages ressortent.
+- Polices : Anton (titres), Schibsted Grotesk (texte).
+- Le titre HTML s'affiche tout de suite, celui de la scène le remplace quand la 3D est prête.
+- Son coupé par défaut, bouton « Activer le son » : un claquement par battement, plus grave au ralenti.
+- Appareil lent : le nombre de pixels dessinés baisse tout seul.
+
+## Historique des choix (12/12/2026)
+
+Trois propositions : A (la vitrine, fond clair), B (l'éclaté, orange), C (dedans, nuit). Pierre a choisi B, sans l'orange ; six couleurs comparées, bleu retenu. A et C restent dans l'historique git (commit 53884cc).
 
 ## À tenir
 

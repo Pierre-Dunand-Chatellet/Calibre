@@ -360,7 +360,7 @@ export function creerMontre(theme = {}) {
 
   // Lunette et glace
   piece('lunette', [0, 0, 5], 54, .92, maille(tour([[15.6, 0], [18.8, 0], [18.8, .5], [18.2, 1.9], [17.4, 2.8], [16.5, 3.1], [16.1, 3], [15.2, 1.7], [15.2, 1.2], [15.6, 1.1], [15.6, 0]], 192), mat.boite));
-  piece('glace', [0, 0, 7.6], 64, 1, maille(tour([[0, 1.15], [6, 1.02], [11, .75], [14.6, .42], [16.05, .1], [16.1, -.35], [14.6, -.1], [11, .3], [6, .6], [0, .75]], 128), mat.verre));
+  piece('glace', [0, 0, 7.6], 64, 1, maille(new THREE.LatheGeometry([[0, 1.15], [6, 1.02], [11, .75], [14.6, .42], [16.05, .1], [16.1, -.35], [14.6, -.1], [11, .3], [6, .6], [0, .75]].map(([r, z]) => new THREE.Vector2(r, z)), 128).rotateX(Math.PI / 2), mat.verre));
 
   // ---------- mouvement ----------
   const impulsion = f => { const x = Math.min(f / .16, 1); return x * x * (3 - 2 * x); };
@@ -382,12 +382,13 @@ export function creerMontre(theme = {}) {
   }
 
   // e : 0 montée, 1 éclatée. Les pièces du dessus partent les premières, les autres suivent.
+  // loin : 1 disperse les pièces hors du cadre, le long de l'axe (arrivée du site).
   // ouvert : 1 retire seulement le dessus (ponts, cadran, aiguilles, glace) et la boîte, et laisse le rouage en marche.
   const doux = x => { x = Math.min(Math.max(x, 0), 1); return x * x * x * (x * (x * 6 - 15) + 10); };
-  function eclater(e, ouvert = 0, sansBracelet = 0) {
+  function eclater(e, ouvert = 0, sansBracelet = 0, loin = 0) {
     for (const p of pieces) {
       const d = p.course < 0 ? .3 : (1 - p.ordre) * .5;
-      p.g.position.z = p.z + p.course * doux((e - d) / .5);
+      p.g.position.z = p.z + p.course * (doux((e - d) / .5) + 3 * loin);
       if (p.ordre === 0) { p.g.position.z -= 140 * doux(ouvert); p.g.visible = ouvert < .995; } // la boîte recule, seule la platine reste
       if (p.ordre >= .5) { p.g.position.z += (20 + p.course * 3.5) * ouvert; p.g.visible = ouvert < .995; }
     }

@@ -7,7 +7,7 @@ const heureDuJour = () => { const d = new Date(); return d.getHours() * 3600 + d
 const doux = x => x * x * x * (x * (x * 6 - 15) + 10);
 
 // plans : [{ cam, cible, e, vitesse, x, y, roulis }] un par section [data-plan] de la page.
-export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposition = 1, fov = 28, plans, plansTel, titre3D, sol, surPlan }) {
+export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposition = 1, fov = 28, plans, plansTel, titre3D, sol, surPlan, arrivee = 0 }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = exposition;
@@ -21,7 +21,7 @@ export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposit
     const d = new THREE.DirectionalLight(l.couleur ?? 0xffffff, l.force);
     d.position.set(...l.pos);
     if (l.ombre) {
-      d.castShadow = true; d.shadow.mapSize.set(2048, 2048); d.shadow.radius = 5; d.shadow.bias = -.0006; d.shadow.normalBias = .05;
+      d.castShadow = true; d.shadow.mapSize.setScalar(innerWidth < 760 ? 1024 : 2048); d.shadow.radius = 5; d.shadow.bias = -.0006; d.shadow.normalBias = .05;
       Object.assign(d.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, near: 1, far: 260 });
     }
     scene.add(d);
@@ -44,11 +44,11 @@ export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposit
   reduitSysteme.addEventListener('change', majBoutons);
   majBoutons();
 
-  let L = 0, H = 0, actifs = plans;
+  let L = 0, H = 0, actifs = plans, finesse = 1;
   const dimensionner = () => {
     L = canvas.clientWidth; H = canvas.clientHeight;
     const tel = L < 760;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, tel ? 1.75 : 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, tel ? 1.75 : 2) * finesse);
     renderer.setSize(L, H, false);
     camera.aspect = L / H;
     actifs = L / H < .9 ? plansTel : plans;
@@ -84,12 +84,18 @@ export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposit
 
   const heures = document.querySelectorAll('[data-heure]'), lire = document.querySelectorAll('[data-nombre]');
   lire.forEach(n => { n.textContent = montre.nombre; });
-  let p = position(), avant = performance.now(), retard = 0, derniereSeconde = -1, planVu = -1, rendu = -1;
+  let p = position(), avant = performance.now(), retard = 0, derniereSeconde = -1, planVu = -1, rendu = -1, debut = 0, lentes = 0, battement = -1;
+  const tic = creerTic();
   const cam = new THREE.Vector3(), cible = new THREE.Vector3(), v = new THREE.Vector3();
   const melange = (a, b, t, k, d = 0) => (a[k] ?? d) * (1 - t) + (b[k] ?? d) * t;
 
   function image(t) {
     const dt = Math.min((t - avant) / 1000, .1), repos = calme(); avant = t;
+    // appareil trop lent (moins de 40 images par seconde qui durent) : on dessine moins de pixels
+    lentes = dt > .025 && dt < .1 ? lentes + 1 : Math.max(0, lentes - 2);
+    if (lentes > 45 && finesse > .5) { finesse -= .25; lentes = 0; dimensionner(); }
+    debut ||= t;
+    const a0 = repos || !arrivee ? 1 : Math.min((t - debut) / arrivee, 1), loin = (1 - a0) ** 4;
     const but = position();
     p = repos ? Math.round(but) : p + (but - p) * (1 - Math.exp(-dt * 7));
     if (Math.abs(but - p) < 1e-4) p = but;
@@ -102,11 +108,12 @@ export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposit
     if (s !== derniereSeconde) {
       derniereSeconde = s;
       const txt = [s / 3600 | 0, (s / 60 | 0) % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':');
-      heures.forEach(h => { h.textContent = txt; });
+      heures.forEach(h => { if (h.dataset.heure !== 'fixe') h.textContent = txt; else h.replaceChildren(...[...txt].map(c => Object.assign(document.createElement('span'), { textContent: c, className: c === ':' ? 'deux-points' : '' }))); });
     } else if (repos && rendu === p + L * 10 && !tourne.actif) { requestAnimationFrame(image); return; }
     rendu = p + L * 10;
-    montre.regler(repos ? s : reel - retard);
-    montre.eclater(melange(a, b, k, 'e'), melange(a, b, k, 'ouvert'), melange(a, b, k, 'sansBracelet'));
+    const n = montre.regler(repos ? s : reel - retard);
+    if (n !== battement) { battement = n; tic.jouer(repos ? s % 2 : n % 2, vitesse); }
+    montre.eclater(melange(a, b, k, 'e'), melange(a, b, k, 'ouvert'), melange(a, b, k, 'sansBracelet'), loin);
 
     const planActif = Math.round(p);
     if (planActif !== planVu) {
@@ -121,7 +128,7 @@ export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposit
     souris.sx += ((repos ? 0 : souris.x) - souris.sx) * f; souris.sy += ((repos ? 0 : souris.y) - souris.sy) * f;
     if (planActif !== actifs.length - 1 && tourne.actif === null) { tourne.x *= 1 - f; tourne.y *= 1 - f; }
     tourne.sx += (tourne.x - tourne.sx) * (repos ? 1 : f * 2); tourne.sy += (tourne.y - tourne.sy) * (repos ? 1 : f * 2);
-    montre.groupe.rotation.set(tourne.sx + souris.sy * .035, tourne.sy + souris.sx * .05, melange(a, b, k, 'roulis'));
+    montre.groupe.rotation.set(tourne.sx + souris.sy * .035, tourne.sy + souris.sx * .05, melange(a, b, k, 'roulis') + loin * 1.2);
     scene.environmentRotation.set(souris.sy * .35, souris.sx * .55, 0);
     camera.position.copy(cam); camera.up.set(...(a.haut ?? [0, 1, 0])).lerp(v.set(...(b.haut ?? [0, 1, 0])), k).normalize(); camera.lookAt(cible);
     if (ombreSol) { ombreSol.material.opacity = sol.opacite * melange(a, b, k, 'sol'); ombreSol.visible = ombreSol.material.opacity > .01; }
@@ -131,10 +138,37 @@ export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposit
     requestAnimationFrame(image);
   }
   // Les programmes graphiques se compilent avant la première image : pas de saccade à l'ouverture.
-  renderer.compileAsync(scene, camera).then(() => { canvas.classList.add('pret'); requestAnimationFrame(image); });
+  renderer.compileAsync(scene, camera).then(() => {
+    for (const o of [0, 1]) { montre.eclater(1 - o, o); renderer.render(scene, camera); } // textures et ombres envoyées à l'avance
+    canvas.classList.add('pret'); requestAnimationFrame(image); });
   canvas.addEventListener('webglcontextlost', ev => { ev.preventDefault(); canvas.classList.remove('pret'); });
   canvas.addEventListener('webglcontextrestored', () => canvas.classList.add('pret'));
   return { montre, camera, scene, renderer };
+}
+
+// Le tic-tac : un claquement de bruit filtré par battement, coupé tant qu'on ne l'a pas demandé.
+function creerTic() {
+  const b = document.querySelector('[data-son]');
+  let ctx = null, bruit = null, actif = false;
+  b?.addEventListener('click', () => {
+    if (!ctx) {
+      ctx = new AudioContext();
+      bruit = ctx.createBuffer(1, ctx.sampleRate * .05 | 0, ctx.sampleRate);
+      const d = bruit.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * .004));
+    }
+    actif = !actif;
+    actif ? ctx.resume() : ctx.suspend();
+    b.textContent = actif ? 'Couper le son' : 'Activer le son';
+  });
+  return { jouer(cote, vitesse) {
+    if (!actif) return;
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), lent = .45 + .55 * vitesse;
+    s.buffer = bruit; s.playbackRate.value = lent;
+    f.type = 'bandpass'; f.Q.value = 3.5; f.frequency.value = (cote ? 4200 : 3100) * lent;
+    g.gain.value = .5 + .5 * (1 - vitesse);
+    s.connect(f).connect(g).connect(ctx.destination); s.start();
+  } };
 }
 
 // Le titre est un panneau dans la scène : les pièces passent devant et derrière lui.

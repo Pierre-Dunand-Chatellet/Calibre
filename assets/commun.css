@@ -14,7 +14,8 @@ section{position:relative;min-height:100svh}
 .ouverture>.fond{z-index:0}
 .ouverture>.avant{z-index:3;pointer-events:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.commande{position:fixed;z-index:5;right:clamp(1rem,2.4vw,2.25rem);top:clamp(1rem,2.4vw,2rem);min-height:44px;padding:0 1.1rem;font-weight:700;background:var(--bouton);color:var(--bouton-encre);transition:transform .14s ease-out}
+.commandes{position:fixed;z-index:5;right:clamp(1rem,2.4vw,2.25rem);top:clamp(1rem,2.4vw,2rem);display:flex;gap:.5rem}
+.commande{min-height:44px;padding:0 1.1rem;font-weight:700;background:var(--bouton);color:var(--bouton-encre);transition:transform .14s ease-out}
 .commande:active{transform:scale(.97)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 ::selection{background:var(--accent);color:var(--accent-encre)}
