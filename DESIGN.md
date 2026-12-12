@@ -12,28 +12,27 @@ Une montre en 3D, entièrement dessinée par le code (aucun modèle importé), �
 - Vérifié par calcul sur une heure simulée : centre 1 tour, secondes 60, échappement 720, barillet 1/8, heures 1/12.
 - 8 battements par seconde (28 800 par heure).
 
-## Les fichiers
+## La page (index.html)
 
-- `index.html` : page de choix provisoire, les 6 versions en images.
-- `versions/` : `a-vitrine`, `c-dedans`, `b-bleu`, `b-rose`, `b-turquoise`, `b-creme`. Toutes ont l'arrivée des pièces, le tic-tac et les infos de partage, et sont en `noindex`.
-- Version choisie : elle devient `index.html` (chemins `../assets` en `assets`, sans `noindex`, image de partage `apercu.jpg`), et le reste s'en va.
+Choix de Pierre le 12/12/2026 : l'ouverture de la version A, le détail des pièces de la version C, le fond turquoise.
 
-## La version B (versions/b-*.html)
+1. Ouverture : la montre fait le I de CALIBRE, ses pièces arrivent en 1,7 s.
+2. 36 pièces : la montre éclatée.
+3. Le barillet, l'échappement (ralenti 25 fois), le balancier : gros plans, texte sur un cartel de la couleur du fond.
+4. Remontée, à l'heure : on la fait tourner à la souris, au doigt ou aux flèches.
 
-La montre est en pièces à l'ouverture, le titre passe entre elles, et le défilement la remonte : arrivée des pièces (1,7 s), « Chaque dent compte », « Tic tac » (ralenti 25 fois), puis la montre montée, à l'heure, qu'on fait tourner.
-
-- Couleurs : bleu cobalt `oklch(.47 .2 258)`, crème, montre noire et or. Le bleu est l'opposé du doré : les rouages ressortent.
-- Polices : Anton (titres), Schibsted Grotesk (texte).
-- Le titre HTML s'affiche tout de suite, celui de la scène le remplace quand la 3D est prête.
-- Son coupé par défaut, bouton « Activer le son » : un claquement par battement, plus grave au ralenti.
+- Couleurs : turquoise `oklch(.74 .12 190)`, encre `oklch(.21 .045 210)` (contraste 7,9), bracelet rouge, spiral et vis bleus.
+- Polices : Big Shoulders (titres), Archivo (texte).
+- Lampe à droite et en face : placée à gauche, elle brûlait la platine en blanc sur « L'échappement ».
 - Appareil lent : le nombre de pixels dessinés baisse tout seul.
+- `commun.css` et `scene.js` portent un `?v=` : le changer à chaque modification (cache de 7 jours sur le serveur).
 
-## Historique des choix (12/12/2026)
+## Historique (12/12/2026)
 
-Trois propositions : A (la vitrine, fond clair), B (l'éclaté, orange), C (dedans, nuit). Pierre a choisi B, sans l'orange ; six couleurs comparées, bleu mis en attendant. Il a ensuite voulu comparer lui-même, d'où la page de choix. Choix à faire.
+Trois propositions : A (vitrine), B (l'éclaté), C (dedans), puis six versions à comparer avec une page de choix (commit 5ed02d0). Ensuite le mélange A + C en turquoise, sans le son ni le bouton d'arrêt des animations (demande de Pierre).
 
 ## À tenir
 
-- Mouvement réduit : plans fixes et fondus, un tic par seconde, bouton « Lancer les animations » (choix gardé dans le navigateur).
-- Texte à 16 px au moins et jamais posé sur une zone chargée ; un seul h1 ; tout au clavier (flèches pour tourner la montre).
+- Mouvement réduit : plans fixes et fondus. Seulement dans ce cas, un bouton « Lancer les animations », qui disparaît après le clic.
+- Texte à 16 px au moins et jamais posé sur une zone chargée ; un seul h1 ; tout au clavier.
 - Pas de traceur, pas de ressource externe.

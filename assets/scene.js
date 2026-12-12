@@ -2,12 +2,11 @@
 import * as THREE from './three/three.module.js';
 import { creerMontre, studio } from './montre.js';
 
-const CLE = 'calibre-animations';
 const heureDuJour = () => { const d = new Date(); return d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000; };
 const doux = x => x * x * x * (x * (x * 6 - 15) + 10);
 
 // plans : [{ cam, cible, e, vitesse, x, y, roulis }] un par section [data-plan] de la page.
-export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposition = 1, fov = 28, plans, plansTel, titre3D, sol, surPlan, arrivee = 0 }) {
+export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposition = 1, fov = 28, plans, plansTel, sol, arrivee = 0 }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = exposition;
@@ -31,18 +30,16 @@ export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposit
     const o = ombreSol = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: sol.opacite }));
     o.position.z = sol.z; o.receiveShadow = true; scene.add(o);
   }
-  const panneauTitre = titre3D && creerTitre(titre3D);
-  if (panneauTitre) scene.add(panneauTitre);
 
   const sections = [...document.querySelectorAll('[data-plan]')], reduitSysteme = matchMedia('(prefers-reduced-motion: reduce)');
-  let voulu = null;
-  try { voulu = localStorage.getItem(CLE); } catch { /* stockage bloqué : le choix ne dure que la visite */ }
-  const calme = () => voulu ? voulu === 'non' : reduitSysteme.matches;
-  const boutons = document.querySelectorAll('[data-animations]');
-  const majBoutons = () => { document.documentElement.classList.toggle('calme', calme()); boutons.forEach(b => { b.textContent = calme() ? 'Lancer les animations' : 'Arrêter les animations'; }); };
-  boutons.forEach(b => b.addEventListener('click', () => { voulu = calme() ? 'oui' : 'non'; try { localStorage.setItem(CLE, voulu); } catch { /* idem */ } majBoutons(); }));
-  reduitSysteme.addEventListener('change', majBoutons);
-  majBoutons();
+  // Système réglé sur « moins de mouvement » : plans fixes, et un bouton pour lancer quand même les animations.
+  const bouton = document.querySelector('[data-animations]');
+  let lancees = false;
+  const calme = () => reduitSysteme.matches && !lancees;
+  const majBouton = () => { bouton.hidden = !calme(); };
+  bouton.addEventListener('click', () => { lancees = true; debut = 0; majBouton(); });
+  reduitSysteme.addEventListener('change', majBouton);
+  majBouton();
 
   let L = 0, H = 0, actifs = plans, finesse = 1;
   const dimensionner = () => {
@@ -84,8 +81,7 @@ export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposit
 
   const heures = document.querySelectorAll('[data-heure]'), lire = document.querySelectorAll('[data-nombre]');
   lire.forEach(n => { n.textContent = montre.nombre; });
-  let p = position(), avant = performance.now(), retard = 0, derniereSeconde = -1, planVu = -1, rendu = -1, debut = 0, lentes = 0, battement = -1;
-  const tic = creerTic();
+  let p = position(), avant = performance.now(), retard = 0, derniereSeconde = -1, planVu = -1, rendu = -1, debut = 0, lentes = 0;
   const cam = new THREE.Vector3(), cible = new THREE.Vector3(), v = new THREE.Vector3();
   const melange = (a, b, t, k, d = 0) => (a[k] ?? d) * (1 - t) + (b[k] ?? d) * t;
 
@@ -108,18 +104,16 @@ export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposit
     if (s !== derniereSeconde) {
       derniereSeconde = s;
       const txt = [s / 3600 | 0, (s / 60 | 0) % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':');
-      heures.forEach(h => { if (h.dataset.heure !== 'fixe') h.textContent = txt; else h.replaceChildren(...[...txt].map(c => Object.assign(document.createElement('span'), { textContent: c, className: c === ':' ? 'deux-points' : '' }))); });
+      heures.forEach(h => { h.textContent = txt; });
     } else if (repos && rendu === p + L * 10 && !tourne.actif) { requestAnimationFrame(image); return; }
     rendu = p + L * 10;
-    const n = montre.regler(repos ? s : reel - retard);
-    if (n !== battement) { battement = n; tic.jouer(repos ? s % 2 : n % 2, vitesse); }
+    montre.regler(repos ? s : reel - retard);
     montre.eclater(melange(a, b, k, 'e'), melange(a, b, k, 'ouvert'), melange(a, b, k, 'sansBracelet'), loin);
 
     const planActif = Math.round(p);
     if (planActif !== planVu) {
       planVu = planActif;
       sections.forEach((x, j) => x.classList.toggle('vu', j === planActif));
-      surPlan?.(planActif);
       if (repos) canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
     }
 
@@ -133,7 +127,6 @@ export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposit
     camera.position.copy(cam); camera.up.set(...(a.haut ?? [0, 1, 0])).lerp(v.set(...(b.haut ?? [0, 1, 0])), k).normalize(); camera.lookAt(cible);
     if (ombreSol) { ombreSol.material.opacity = sol.opacite * melange(a, b, k, 'sol'); ombreSol.visible = ombreSol.material.opacity > .01; }
     camera.setViewOffset(L, H, -melange(a, b, k, 'x') * L, -melange(a, b, k, 'y') * H, L, H);
-    if (panneauTitre) { panneauTitre.quaternion.copy(camera.quaternion); panneauTitre.rotateZ(melange(a, b, k, 'titreR')); panneauTitre.material.opacity = melange(a, b, k, 'titre'); panneauTitre.visible = panneauTitre.material.opacity > .01; const z = melange(a, b, k, 'titreT', 1); panneauTitre.scale.setScalar(z); panneauTitre.position.set(0, 0, melange(a, b, k, 'titreZ')); }
     renderer.render(scene, camera);
     requestAnimationFrame(image);
   }
@@ -144,47 +137,4 @@ export function mettreEnScene({ canvas, theme, fond, panneaux, lumieres, exposit
   canvas.addEventListener('webglcontextlost', ev => { ev.preventDefault(); canvas.classList.remove('pret'); });
   canvas.addEventListener('webglcontextrestored', () => canvas.classList.add('pret'));
   return { montre, camera, scene, renderer };
-}
-
-// Le tic-tac : un claquement de bruit filtré par battement, coupé tant qu'on ne l'a pas demandé.
-function creerTic() {
-  const b = document.querySelector('[data-son]');
-  let ctx = null, bruit = null, actif = false;
-  b?.addEventListener('click', () => {
-    if (!ctx) {
-      ctx = new AudioContext();
-      bruit = ctx.createBuffer(1, ctx.sampleRate * .05 | 0, ctx.sampleRate);
-      const d = bruit.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * .004));
-    }
-    actif = !actif;
-    actif ? ctx.resume() : ctx.suspend();
-    b.textContent = actif ? 'Couper le son' : 'Activer le son';
-  });
-  return { jouer(cote, vitesse) {
-    if (!actif) return;
-    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), lent = .45 + .55 * vitesse;
-    s.buffer = bruit; s.playbackRate.value = lent;
-    f.type = 'bandpass'; f.Q.value = 3.5; f.frequency.value = (cote ? 4200 : 3100) * lent;
-    g.gain.value = .5 + .5 * (1 - vitesse);
-    s.connect(f).connect(g).connect(ctx.destination); s.start();
-  } };
-}
-
-// Le titre est un panneau dans la scène : les pièces passent devant et derrière lui.
-function creerTitre({ lignes, largeur, couleur }) {
-  const c = document.createElement('canvas'), x = c.getContext('2d');
-  c.width = 4096; c.height = 2048;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(largeur, largeur / 2), new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, depthWrite: false }));
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; m.material.map = t;
-  const dessine = () => {
-    x.clearRect(0, 0, c.width, c.height); x.fillStyle = couleur; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    for (const l of lignes) {
-      x.font = l.police.replace('TAILLE', l.taille); const w = x.measureText(l.texte).width, k = Math.min(1, 4000 / w);
-      x.save(); x.translate(2048, l.y); x.scale(k, k); x.fillText(l.texte, 0, 0); x.restore();
-    }
-    t.needsUpdate = true;
-  };
-  Promise.all(lignes.map(l => document.fonts.load(l.police.replace('TAILLE', 100), l.texte))).then(dessine);
-  return m;
 }

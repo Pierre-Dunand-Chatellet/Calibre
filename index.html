@@ -3,37 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Calibre : choisir la version</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23181b1f' stroke-width='5'/%3E%3Cpath d='M16 16V8M16 16l5 4' stroke='%23181b1f' stroke-width='3'/%3E%3C/svg%3E">
+<title>Calibre : une montre mécanique en 3D à démonter</title>
+<meta name="description" content="Une montre mécanique en 3D, dessinée par le code et à l'heure. Le défilement la démonte en 36 pièces, puis montre le barillet, l'échappement et le balancier.">
+<meta name="theme-color" content="#2cc1bc">
+<link rel="canonical" href="https://dunandchatellet.fr/calibre/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calibre : une montre mécanique en 3D à démonter">
+<meta property="og:description" content="Une montre mécanique en 3D, dessinée par le code et à l'heure. Le défilement la démonte en 36 pièces, puis montre le barillet, l'échappement et le balancier.">
+<meta property="og:url" content="https://dunandchatellet.fr/calibre/">
+<meta property="og:image" content="https://dunandchatellet.fr/calibre/assets/apercu.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le mot CALIBRE sur fond turquoise, dont le I est une montre au bracelet rouge.">
+<meta property="og:site_name" content="Pierre Dunand-Chatellet">
+<meta property="og:locale" content="fr_FR">
+<link rel="preload" href="assets/polices/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%232cc1bc' stroke='%23062a30' stroke-width='5'/%3E%3Cpath d='M16 16V8M16 16l5 4' stroke='%23062a30' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/commun.css?v=2">
 <style>
-@font-face{font-family:Archivo;font-weight:700;src:url(assets/polices/archivo-latin-700-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Archivo;font-weight:500;src:url(assets/polices/archivo-latin-500-normal.woff2) format("woff2");font-display:swap}
-*{box-sizing:border-box}
-body{margin:0;padding:clamp(1rem,3vw,3rem);background:#fff;color:#181b1f;font:500 1.0625rem/1.45 Archivo,Arial,sans-serif}
-h1{margin:0 0 .5rem;font-size:clamp(2.25rem,5vw,4rem);line-height:1;letter-spacing:-.03em}
-p{margin:0 0 clamp(1.5rem,3vw,2.5rem);max-width:60ch}
-ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:clamp(1.75rem,2.5vw,2.5rem) clamp(1rem,2vw,2rem)}
-a{display:grid;color:inherit;text-decoration:none}
-img{display:block;width:100%;height:auto;margin-bottom:.8rem;transition:opacity .16s ease-out}
-.nom{font-weight:700;font-size:1.3125rem;letter-spacing:-.01em}
-.note{color:#4b5158}
-@media(hover:hover){a:hover img{opacity:.82}a:hover .nom{text-decoration:underline;text-underline-offset:.2em}}
-a:focus-visible{outline:3px solid #181b1f;outline-offset:6px}
+@font-face{font-family:"Big Shoulders";src:url(assets/polices/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Archivo;src:url(assets/polices/archivo-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Archivo;src:url(assets/polices/archivo-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--demi:min(19.4vw,31svh);--bord:clamp(1rem,2.4vw,2.25rem);--fond:oklch(.74 .12 190);--encre:oklch(.21 .045 210);--nom:var(--encre);--accent:var(--encre);--accent-encre:var(--fond);--bouton:var(--encre);--bouton-encre:oklch(.95 .03 190);--focus:var(--encre);--texte:Archivo,"Helvetica Neue",Arial,sans-serif;--titre:"Big Shoulders",Impact,"Arial Narrow",sans-serif}
+h1,h2{font-family:var(--titre);font-weight:800;text-transform:uppercase;line-height:.84;letter-spacing:-.015em}
+/* Le I de CALIBRE, c'est la montre : les deux moitiés du mot s'arrêtent à son bord. */
+h1{position:absolute;inset:0;color:var(--nom);font-size:min((50vw - var(--demi)) * .77,80svh)}
+h1 span[aria-hidden]{position:absolute;top:50%;translate:0 -50%}
+h1 .gauche{right:calc(50% + var(--demi))}
+h1 .droite{left:calc(50% + var(--demi) + .9vw)}
+h2{font-size:clamp(3.25rem,8.2vw,8rem)}
+section p{max-width:36ch}
+.texte{position:absolute;z-index:3;display:grid;gap:1.25rem}
+.ouverture{height:150svh}
+.ouverture .texte{left:var(--bord);bottom:var(--bord);max-width:34ch}
+.ouverture .suite{left:auto;right:var(--bord);text-align:right;max-width:20ch}
+.pieces{min-height:210svh}
+.pieces .texte{position:sticky;top:0;height:100svh;align-content:space-between;padding:clamp(5.5rem,11svh,7rem) var(--bord) var(--bord)}
+.pieces p{justify-self:end;max-width:34ch}
+.station{min-height:170svh}
+.station .texte{position:sticky;top:0;height:100svh;align-content:end}
+.station h2{font-size:clamp(3.25rem,6.4vw,6.5rem)}
+/* Le texte est posé sur un cartel de la couleur du fond : il reste lisible devant les pièces. */
+.cartel{background:var(--fond);padding:var(--bord);width:min(40vw,35rem);display:grid;gap:1rem}
+.droite-cartel .texte{justify-content:end}
+.fin .texte{left:var(--bord);bottom:var(--bord);width:min(40vw,36rem);pointer-events:none}
+.fin h2{line-height:.98}
+@media(max-aspect-ratio:9/10){
+  h1{font-size:min(70vw,36svh)}
+  h1 span.gauche[aria-hidden]{right:auto;left:50%;top:5.25rem;translate:-50% 0}
+  h1 span.droite[aria-hidden]{left:50%;top:auto;bottom:7rem;translate:-50% 0}
+  .ouverture .suite{display:none}
+  .ouverture .texte,.fin .texte{right:1rem;width:auto}
+  .pieces .texte{align-content:end;padding-bottom:1.5rem}
+  .pieces p{justify-self:start}
+  .cartel{width:100vw;padding-bottom:1.5rem}
+  .station h2,.fin h2{font-size:3.5rem}
+}
 </style>
 </head>
 <body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<button class="commande" type="button" data-animations hidden>Lancer les animations</button>
 <main>
-  <h1>Calibre, six versions</h1>
-  <p>Touchez une image pour ouvrir la version en vrai, puis revenez en arrière pour comparer.</p>
-  <ul>
-    <li><a href="versions/a-vitrine.html"><img src="assets/choix/a-vitrine.webp" width="960" height="600" alt=""><span class="nom">A, la vitrine</span><span class="note">La montre entière, bracelet rouge, sur fond gris clair. Elle se démonte.</span></a></li>
-    <li><a href="versions/c-dedans.html"><img src="assets/choix/c-dedans.webp" width="960" height="600" alt=""><span class="nom">C, dedans</span><span class="note">Noir et or. On voyage à l'intérieur du mécanisme.</span></a></li>
-    <li><a href="versions/b-bleu.html"><img src="assets/choix/b-bleu.webp" width="960" height="600" alt=""><span class="nom">B, en pièces, bleu</span><span class="note">Les pièces traversent le titre, puis la montre se remonte.</span></a></li>
-    <li><a href="versions/b-rose.html"><img src="assets/choix/b-rose.webp" width="960" height="600" alt="" loading="lazy"><span class="nom">B, en pièces, rose</span><span class="note">La même, sur fond rose.</span></a></li>
-    <li><a href="versions/b-turquoise.html"><img src="assets/choix/b-turquoise.webp" width="960" height="600" alt="" loading="lazy"><span class="nom">B, en pièces, turquoise</span><span class="note">La même, sur fond turquoise.</span></a></li>
-    <li><a href="versions/b-creme.html"><img src="assets/choix/b-creme.webp" width="960" height="600" alt="" loading="lazy"><span class="nom">B, en pièces, crème</span><span class="note">La même, sur fond crème, avec un titre rouge.</span></a></li>
-  </ul>
+  <section class="ouverture" data-plan>
+    <div class="fond"><h1><span class="cache">Calibre</span><span class="gauche" aria-hidden="true">Cal</span><span class="droite" aria-hidden="true">bre</span></h1></div>
+    <div class="avant">
+      <div class="texte"><p>Une montre mécanique entièrement dessinée par le code. Elle est à l'heure : <strong data-heure>00:00:00</strong></p></div>
+      <div class="texte suite"><p>Faites défiler pour la démonter.</p></div>
+    </div>
+  </section>
+  <section class="pieces" data-plan>
+    <div class="texte">
+      <h2><span data-nombre>36</span> pièces</h2>
+      <p>Les roues ont le bon nombre de dents. Pendant que l'aiguille des minutes fait un tour, celle des secondes en fait exactement soixante.</p>
+    </div>
+  </section>
+  <section class="station droite-cartel" data-plan>
+    <div class="texte"><div class="cartel">
+      <h2>Le barillet</h2>
+      <p>Un ressort enroulé dans ce tambour pousse tout le reste. Il fait un tour en huit heures.</p>
+    </div></div>
+  </section>
+  <section class="station" data-plan>
+    <div class="texte"><div class="cartel">
+      <h2>L'échappement</h2>
+      <p>Sans lui, le ressort se viderait d'un coup. L'ancre bloque la roue, puis la laisse avancer d'une demi-dent, huit fois par seconde. Ici, vingt-cinq fois plus lentement.</p>
+    </div></div>
+  </section>
+  <section class="station droite-cartel" data-plan>
+    <div class="texte"><div class="cartel">
+      <h2>Le balancier</h2>
+      <p>Il va et vient au rythme du spiral, ce ressort fin comme un cheveu. C'est lui qui décide de la durée d'une seconde.</p>
+    </div></div>
+  </section>
+  <section class="fin" data-plan>
+    <button data-tourner type="button"><span class="cache">Faire tourner la montre avec les flèches du clavier</span></button>
+    <div class="texte">
+      <h2>Remontée, à l'heure</h2>
+      <p>Faites-la tourner à la souris, au doigt ou avec les flèches du clavier.</p>
+      <p class="signature">Un projet de <a href="/projets.html">Pierre Dunand-Chatellet</a>.</p>
+    </div>
+  </section>
 </main>
+<noscript>Cette page dessine une montre en 3D et a besoin de JavaScript.</noscript>
+<script type="module">
+import { mettreEnScene } from './assets/scene.js?v=2';
+try { mettreEnScene({
+  canvas: document.getElementById('scene'),
+  arrivee: 1700,
+  fond: 0x3d5a5e, exposition: .98, fov: 30,
+  theme: { bracelet: 0xc4122c, cadran: '#f3f1ea', encre: '#0d2a30', cadranMetal: .85, cadranRugosite: .38, laiton: 0xf0b245, vis: 0x6a97ff, aiguilles: 0x2f5fef, pont: 0xdcdcd6, platine: 0x8b9294, boite: 0xd9dad8, rubis: 0xc4122c, trotteuse: 0xc4122c },
+  panneaux: [
+    { pos: [-10, 14, 52], taille: [52, 70], force: 2.3, couleur: 0xfff6e8 }, { pos: [30, -10, 46], taille: [12, 60], force: 1.6 }, { pos: [0, 42, 18], taille: [60, 22], force: 6 },
+    { pos: [-44, 6, 14], taille: [14, 50], force: 5, couleur: 0xffecd2 }, { pos: [46, -6, 18], taille: [8, 50], force: 6 }, { pos: [18, -44, 22], taille: [50, 8], force: 2, couleur: 0x8fe6e2 },
+  ],
+  lumieres: [{ pos: [34, 30, 90], force: 1.6, couleur: 0xfff3e0, ombre: true }],
+  sol: { z: -4.2, opacite: .24 },
+  plans: [
+    { cam: [0, -4.3, 119], cible: [0, 0, 0], e: 0, sol: 1 },
+    { cam: [93, 39.6, 91.7], cible: [0, 0, 15], e: 1, x: .02, y: .01 },
+    { cam: [-30.2, -16.7, 27.4], cible: [-4, 5, 0], e: 0, ouvert: 1, x: -.14, y: -.02 },
+    { cam: [13.8, -18.7, 14.7], cible: [3.4, -4.6, .8], e: 0, ouvert: 1, x: .12, y: -.02, vitesse: .04 },
+    { cam: [-8, -29.7, 22.4], cible: [0, -7.6, 3], e: 0, ouvert: 1, x: -.14, y: -.02, vitesse: .04 },
+    { cam: [0, 0, 86], cible: [0, 0, 0], e: 0, x: .16, sol: 1 },
+  ],
+  plansTel: [
+    { cam: [0, -6.9, 203], cible: [0, 0, 0], e: 0, y: -.035, sol: 1, sansBracelet: 1 },
+    { cam: [122, -74, 74], cible: [0, 0, 0], haut: [0, 0, 1], e: .9, x: .02, y: -.26, sansBracelet: 1 },
+    { cam: [-38.2, -21.2, 38.8], cible: [-4, 5, 0], e: 0, ouvert: 1, y: -.14, sansBracelet: 1 },
+    { cam: [16.6, -24.5, 20.4], cible: [3.4, -4.6, .8], e: 0, ouvert: 1, y: -.2, vitesse: .04, sansBracelet: 1 },
+    { cam: [-10.3, -37.7, 30.4], cible: [0, -7.6, 3], e: 0, ouvert: 1, y: -.17, vitesse: .04, sansBracelet: 1 },
+    { cam: [0, 0, 164], cible: [0, 0, 0], e: 0, y: -.14, sol: 1, sansBracelet: 1 },
+  ],
+}); } catch { document.documentElement.classList.add('sans3d'); } // pas de WebGL : le texte reste lisible
+</script>
 </body>
 </html>
