@@ -24,7 +24,7 @@ La montre est en pièces à l'ouverture, le titre passe entre elles, et le défi
 
 ## Historique des choix (12/12/2026)
 
-Trois propositions : A (la vitrine, fond clair), B (l'éclaté, orange), C (dedans, nuit). Pierre a choisi B, sans l'orange ; six couleurs comparées, bleu retenu. A et C restent dans l'historique git (commit 53884cc).
+Trois propositions : A (la vitrine, fond clair), B (l'éclaté, orange), C (dedans, nuit). Pierre a choisi B, sans l'orange ; six couleurs comparées, bleu mis en attendant. Il veut ensuite comparer lui-même : rose, turquoise et crème (`couleurs/`), et revoir A et C (`propositions/`). Choix à faire.
 
 ## À tenir
 
