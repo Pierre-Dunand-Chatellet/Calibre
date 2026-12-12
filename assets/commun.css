@@ -24,3 +24,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 [data-tourner]:active{cursor:grabbing}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 noscript{position:relative;z-index:6;display:block;padding:1rem}
+.signature a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em;pointer-events:auto;position:relative;z-index:4}
+.sans3d .ouverture .avant::after{content:"Votre navigateur n'affiche pas la 3D.";position:absolute;left:1rem;top:1rem}
+.sans3d .commandes,.sans3d [data-tourner]{display:none}
+@media(max-aspect-ratio:9/10){
+  .commandes{left:1rem;justify-content:flex-end}
+  .commande{padding:0 .8rem;font-size:1rem}
+}

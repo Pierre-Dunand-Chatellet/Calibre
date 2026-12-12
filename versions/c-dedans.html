@@ -4,7 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Calibre, proposition C : dedans</title>
+<title>Calibre : une visite à l'intérieur d'une montre en 3D</title>
+<meta name="description" content="Une visite à l'intérieur d'une montre mécanique en 3D, dessinée par le code et à l'heure : le barillet, l'échappement, le balancier.">
+<meta name="theme-color" content="#020d0f">
+<link rel="canonical" href="https://dunandchatellet.fr/calibre/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calibre : une visite à l'intérieur d'une montre en 3D">
+<meta property="og:description" content="Une visite à l'intérieur d'une montre mécanique en 3D, dessinée par le code et à l'heure : le barillet, l'échappement, le balancier.">
+<meta property="og:url" content="https://dunandchatellet.fr/calibre/">
+<meta property="og:image" content="https://dunandchatellet.fr/calibre/assets/apercu-c.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le mot Calibre sur fond noir, traversé par les rouages dorés d'une montre.">
+<meta property="og:site_name" content="Pierre Dunand-Chatellet">
+<meta property="og:locale" content="fr_FR">
 <link rel="preload" href="../assets/polices/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23e8ab45' stroke-width='5'/%3E%3Cpath d='M16 16V8M16 16l5 4' stroke='%23e8ab45' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/commun.css">
@@ -26,6 +40,8 @@ section p{max-width:36ch;font-size:1.125rem}
 .station h2{font-size:clamp(3rem,5.6vw,5.75rem)}
 .droite .texte{justify-content:end}
 .fin .texte{pointer-events:none}
+[data-heure=fixe] span{display:inline-block;width:.6em;text-align:center}
+[data-heure=fixe] .deux-points{width:.28em}
 @media(max-aspect-ratio:9/10){
   .ouverture h1{font-size:30vw;padding-top:5.5rem}
   .ouverture p{background:var(--fond);right:0;max-width:none;padding:1rem}
@@ -35,7 +51,7 @@ section p{max-width:36ch;font-size:1.125rem}
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
-<div class="commandes"><button class="commande" type="button" data-animations>Arrêter les animations</button></div>
+<div class="commandes"><button class="commande" type="button" data-son>Activer le son</button><button class="commande" type="button" data-animations>Arrêter les animations</button></div>
 <main>
   <section class="ouverture" data-plan>
     <div class="fond"><h1>Calibre</h1></div>
@@ -52,7 +68,7 @@ section p{max-width:36ch;font-size:1.125rem}
   <section class="station" data-plan>
     <div class="texte"><div class="cartel">
       <h2>L'échappement</h2>
-      <p>Sans lui, le ressort se viderait d'un coup. L'ancre bloque la roue, puis la laisse avancer d'une demi-dent, huit fois par seconde. Ici, vingt-cinq fois plus lentement.</p>
+      <p>Sans lui, le ressort se viderait d'un coup. L'ancre bloque la roue, puis la laisse avancer d'une demi-dent, huit fois par seconde. Ici, vingt-cinq fois plus lentement. Activez le son pour l'entendre.</p>
     </div></div>
   </section>
   <section class="station droite" data-plan>
@@ -64,23 +80,25 @@ section p{max-width:36ch;font-size:1.125rem}
   <section class="fin" data-plan>
     <button data-tourner type="button"><span class="cache">Faire tourner la montre avec les flèches du clavier</span></button>
     <div class="texte">
-      <h2 data-heure>00:00:00</h2>
+      <h2 data-heure="fixe">00:00:00</h2>
       <p>Faites-la tourner à la souris, au doigt ou avec les flèches du clavier.</p>
+      <p class="signature">Un projet de <a href="/projets.html">Pierre Dunand-Chatellet</a>.</p>
     </div>
   </section>
 </main>
 <noscript>Cette page dessine une montre en 3D et a besoin de JavaScript.</noscript>
 <script type="module">
 import { mettreEnScene } from '../assets/scene.js';
-mettreEnScene({
+try { mettreEnScene({
   canvas: document.getElementById('scene'),
+  arrivee: 1700,
   fond: 0x04090a, exposition: 1.05, fov: 34,
   theme: { acier: 0xc9d2d6, boite: 0x9aa4a8, pont: 0x8d979b, platine: 0x5c686c, laiton: 0xe8ab45, vis: 0x2b62d6, aiguilles: 0xf2d9a4, index: 0xf2d9a4, trotteuse: 0xe03a2a, cadran: '#16343a', encre: '#e8dcc0', cadranMetal: .9, cadranRugosite: .38, rubis: 0xd0102f },
   panneaux: [
     { pos: [-30, 40, 10], taille: [34, 14], force: 9, couleur: 0xffd9a0 }, { pos: [48, 10, 4], taille: [5, 60], force: 9, couleur: 0xbfe4ff },
-    { pos: [-48, -14, 8], taille: [8, 40], force: 4, couleur: 0xffb45e }, { pos: [10, -46, 14], taille: [40, 5], force: 3, couleur: 0x9fd0e0 }, { pos: [-12, 14, 52], taille: [44, 60], force: 2, couleur: 0xffe6c4 }, { pos: [34, 42, 22], taille: [34, 16], force: 6, couleur: 0xffd9a0 }, { pos: [24, -14, 46], taille: [10, 40], force: .9, couleur: 0xbfe4ff },
+    { pos: [-48, -14, 8], taille: [8, 40], force: 4, couleur: 0xffb45e }, { pos: [10, -46, 14], taille: [40, 5], force: 3, couleur: 0x9fd0e0 }, { pos: [-12, 14, 52], taille: [44, 60], force: 2, couleur: 0xffe6c4 }, { pos: [34, 42, 22], taille: [34, 16], force: 6, couleur: 0xffd9a0 }, { pos: [24, -14, 46], taille: [16, 44], force: 2.2, couleur: 0xd6ecff }, { pos: [-40, -40, 26], taille: [40, 30], force: 2.6, couleur: 0xffd9a0 },
   ],
-  lumieres: [{ pos: [-50, 60, 46], force: 2.6, couleur: 0xffdcae, ombre: true }, { pos: [60, 10, 14], force: 1.1, couleur: 0x9fd6ff }],
+  lumieres: [{ pos: [-50, 60, 46], force: 2.6, couleur: 0xffdcae, ombre: true }, { pos: [60, 10, 14], force: 1.1, couleur: 0x9fd6ff }, { pos: [-30, -50, 40], force: 1.3, couleur: 0xffe6c4 }],
   plans: [
     { cam: [15, -25, 23], cible: [2, 1, 3], e: .72, ouvert: 1, x: .2, y: .13 },
     { cam: [-27, -14, 24], cible: [-4, 5, 0], e: 0, ouvert: 1, x: -.14, y: -.02 },
@@ -95,7 +113,7 @@ mettreEnScene({
     { cam: [-9, -34, 27], cible: [0, -7.6, 3], e: 0, ouvert: 1, y: -.17, vitesse: .04 },
     { cam: [0, 0, 145], cible: [0, 0, 0], e: 0, y: -.12 },
   ],
-});
+}); } catch { document.documentElement.classList.add('sans3d'); } // pas de WebGL : le texte reste lisible
 </script>
 </body>
 </html>

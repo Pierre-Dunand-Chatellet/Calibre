@@ -12,7 +12,13 @@ Une montre en 3D, entièrement dessinée par le code (aucun modèle importé), �
 - Vérifié par calcul sur une heure simulée : centre 1 tour, secondes 60, échappement 720, barillet 1/8, heures 1/12.
 - 8 battements par seconde (28 800 par heure).
 
-## La page (index.html)
+## Les fichiers
+
+- `index.html` : page de choix provisoire, les 6 versions en images.
+- `versions/` : `a-vitrine`, `c-dedans`, `b-bleu`, `b-rose`, `b-turquoise`, `b-creme`. Toutes ont l'arrivée des pièces, le tic-tac et les infos de partage, et sont en `noindex`.
+- Version choisie : elle devient `index.html` (chemins `../assets` en `assets`, sans `noindex`, image de partage `apercu.jpg`), et le reste s'en va.
+
+## La version B (versions/b-*.html)
 
 La montre est en pièces à l'ouverture, le titre passe entre elles, et le défilement la remonte : arrivée des pièces (1,7 s), « Chaque dent compte », « Tic tac » (ralenti 25 fois), puis la montre montée, à l'heure, qu'on fait tourner.
 
@@ -24,7 +30,7 @@ La montre est en pièces à l'ouverture, le titre passe entre elles, et le défi
 
 ## Historique des choix (12/12/2026)
 
-Trois propositions : A (la vitrine, fond clair), B (l'éclaté, orange), C (dedans, nuit). Pierre a choisi B, sans l'orange ; six couleurs comparées, bleu mis en attendant. Il veut ensuite comparer lui-même : rose, turquoise et crème (`couleurs/`), et revoir A et C (`propositions/`). Choix à faire.
+Trois propositions : A (la vitrine, fond clair), B (l'éclaté, orange), C (dedans, nuit). Pierre a choisi B, sans l'orange ; six couleurs comparées, bleu mis en attendant. Il a ensuite voulu comparer lui-même, d'où la page de choix. Choix à faire.
 
 ## À tenir
 
